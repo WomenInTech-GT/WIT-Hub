@@ -1,0 +1,398 @@
+{
+  "input_file": "content/seed/opportunities.draft.json",
+  "total_records": 64,
+  "passed_records": 64,
+  "records_with_errors": 0,
+  "records_with_warnings": 0,
+  "results": [
+    {
+      "id": "WIT-001",
+      "title": "SWE Collegiate/Graduate Scholarships 2027–28",
+      "issues": [],
+      "mapped_category": "scholarship"
+    },
+    {
+      "id": "WIT-002",
+      "title": "GT-SWE Spring Member Scholarships",
+      "issues": [],
+      "mapped_category": "scholarship"
+    },
+    {
+      "id": "WIT-003",
+      "title": "GT-SWE National WE Conference Travel Sponsorship",
+      "issues": [],
+      "mapped_category": "conference"
+    },
+    {
+      "id": "WIT-004",
+      "title": "GT-SWE WE Local Conference Travel Sponsorship",
+      "issues": [],
+      "mapped_category": "conference"
+    },
+    {
+      "id": "WIT-005",
+      "title": "GT-SWE Outstanding Engineer of the Year Award",
+      "issues": [],
+      "mapped_category": "award"
+    },
+    {
+      "id": "WIT-006",
+      "title": "GT-SWE Rising Star Award",
+      "issues": [],
+      "mapped_category": "award"
+    },
+    {
+      "id": "WIT-007",
+      "title": "GT-SWE SWEetie of the Week Recognition",
+      "issues": [],
+      "mapped_category": "award"
+    },
+    {
+      "id": "WIT-008",
+      "title": "SWE Collegiate Leadership Institute",
+      "issues": [],
+      "mapped_category": "leadership"
+    },
+    {
+      "id": "WIT-009",
+      "title": "SWE WE Local Bengaluru Collegiate Poster Competition 2027",
+      "issues": [],
+      "mapped_category": "competition"
+    },
+    {
+      "id": "WIT-010",
+      "title": "SWE WE Local Krakow Collegiate Poster Competition 2027",
+      "issues": [],
+      "mapped_category": "competition"
+    },
+    {
+      "id": "WIT-011",
+      "title": "Harvard WECode 2027 Conference",
+      "issues": [],
+      "mapped_category": "conference"
+    },
+    {
+      "id": "WIT-012",
+      "title": "Harvard WECode 2027 Conference Scholarship",
+      "issues": [],
+      "mapped_category": "scholarship"
+    },
+    {
+      "id": "WIT-013",
+      "title": "GT-SWE Aero Maker Space Hands-on Workshop (next session)",
+      "issues": [],
+      "mapped_category": "workshop"
+    },
+    {
+      "id": "WIT-014",
+      "title": "GT-SWE Research Abstract Preparation Workshop (next session)",
+      "issues": [],
+      "mapped_category": "workshop"
+    },
+    {
+      "id": "WIT-015",
+      "title": "GT-SWE Mentorship Meetings",
+      "issues": [],
+      "mapped_category": "mentorship"
+    },
+    {
+      "id": "WIT-016",
+      "title": "GT-SWE Coffee Chat Skills Workshop (next session)",
+      "issues": [],
+      "mapped_category": "workshop"
+    },
+    {
+      "id": "WIT-017",
+      "title": "Georgia Tech SURE Summer Undergraduate Research 2027",
+      "issues": [],
+      "mapped_category": "internship"
+    },
+    {
+      "id": "WIT-018",
+      "title": "PairMe Undergraduate Research Openings",
+      "issues": [],
+      "mapped_category": "research"
+    },
+    {
+      "id": "WIT-019",
+      "title": "ARM Lab Undergraduate Robotics Research",
+      "issues": [],
+      "mapped_category": "research"
+    },
+    {
+      "id": "WIT-020",
+      "title": "HARMONIC Lab Undergraduate Research",
+      "issues": [],
+      "mapped_category": "research"
+    },
+    {
+      "id": "WIT-021",
+      "title": "SSDL Undergraduate Space Systems Research",
+      "issues": [],
+      "mapped_category": "research"
+    },
+    {
+      "id": "WIT-022",
+      "title": "CBA Lab Undergraduate Research Pathway",
+      "issues": [],
+      "mapped_category": "research"
+    },
+    {
+      "id": "WIT-023",
+      "title": "ASDL Lunar Base Architecture & Construction Undergraduate Research",
+      "issues": [],
+      "mapped_category": "research"
+    },
+    {
+      "id": "WIT-024",
+      "title": "Structural Dynamics & Aeroelasticity Undergraduate Research",
+      "issues": [],
+      "mapped_category": "research"
+    },
+    {
+      "id": "WIT-025",
+      "title": "DOE SULI Summer 2027 Internships",
+      "issues": [],
+      "mapped_category": "internship"
+    },
+    {
+      "id": "WIT-026",
+      "title": "DOE SULI Virtual Internship Fair",
+      "issues": [],
+      "mapped_category": "career"
+    },
+    {
+      "id": "WIT-027",
+      "title": "DOE SULI Alumni Panel",
+      "issues": [],
+      "mapped_category": "career"
+    },
+    {
+      "id": "WIT-028",
+      "title": "NIST SURF 2027 — Gaithersburg",
+      "issues": [],
+      "mapped_category": "internship"
+    },
+    {
+      "id": "WIT-029",
+      "title": "NIST SURF 2027 — Boulder",
+      "issues": [],
+      "mapped_category": "internship"
+    },
+    {
+      "id": "WIT-030",
+      "title": "NSF REU Active Sites Directory",
+      "issues": [],
+      "mapped_category": "research"
+    },
+    {
+      "id": "WIT-031",
+      "title": "Georgia Tech Undergraduate Research Ambassadors Advising",
+      "issues": [],
+      "mapped_category": "research"
+    },
+    {
+      "id": "WIT-032",
+      "title": "Georgia Tech Global Research & Internship Program (GRIP)",
+      "issues": [],
+      "mapped_category": "internship"
+    },
+    {
+      "id": "WIT-033",
+      "title": "RoboTech 2027 Hardware Hackathon",
+      "issues": [],
+      "mapped_category": "hackathon"
+    },
+    {
+      "id": "WIT-034",
+      "title": "Georgia Tech InVenture Prize 2027",
+      "issues": [],
+      "mapped_category": "competition"
+    },
+    {
+      "id": "WIT-035",
+      "title": "MiniVenture Undergraduate Pitch Competition",
+      "issues": [],
+      "mapped_category": "competition"
+    },
+    {
+      "id": "WIT-036",
+      "title": "CREATE-X Startup Lab",
+      "issues": [],
+      "mapped_category": "program"
+    },
+    {
+      "id": "WIT-037",
+      "title": "CREATE-X Idea to Prototype (I2P)",
+      "issues": [],
+      "mapped_category": "program"
+    },
+    {
+      "id": "WIT-038",
+      "title": "CREATE-X Capstone Design",
+      "issues": [],
+      "mapped_category": "program"
+    },
+    {
+      "id": "WIT-039",
+      "title": "CREATE-X Startup Launch 2027",
+      "issues": [],
+      "mapped_category": "program"
+    },
+    {
+      "id": "WIT-040",
+      "title": "WRECKCTF 2027 Capture-the-Flag",
+      "issues": [],
+      "mapped_category": "competition"
+    },
+    {
+      "id": "WIT-041",
+      "title": "The Hive Makerspace Workshops",
+      "issues": [],
+      "mapped_category": "workshop"
+    },
+    {
+      "id": "WIT-042",
+      "title": "Yang Aero Maker Space Equipment & Workshops",
+      "issues": [],
+      "mapped_category": "workshop"
+    },
+    {
+      "id": "WIT-043",
+      "title": "Georgia Tech Invention Studio Access & Training",
+      "issues": [],
+      "mapped_category": "makerspace"
+    },
+    {
+      "id": "WIT-044",
+      "title": "PACE Python 101: NumPy for Data Analysis",
+      "issues": [],
+      "mapped_category": "workshop"
+    },
+    {
+      "id": "WIT-045",
+      "title": "PACE Containers with Apptainer Workshop",
+      "issues": [],
+      "mapped_category": "workshop"
+    },
+    {
+      "id": "WIT-046",
+      "title": "PACE Clusters Orientation",
+      "issues": [],
+      "mapped_category": "workshop"
+    },
+    {
+      "id": "WIT-047",
+      "title": "Introduction to R Studio",
+      "issues": [],
+      "mapped_category": "workshop"
+    },
+    {
+      "id": "WIT-048",
+      "title": "Introduction to Data Visualization in R",
+      "issues": [],
+      "mapped_category": "workshop"
+    },
+    {
+      "id": "WIT-049",
+      "title": "ML Seminar: Measuring Cultural Variation From Twitter to LLMs",
+      "issues": [],
+      "mapped_category": "seminar"
+    },
+    {
+      "id": "WIT-050",
+      "title": "IBB Tech AI Seminar: From Research to Real-World Impact",
+      "issues": [],
+      "mapped_category": "seminar"
+    },
+    {
+      "id": "WIT-051",
+      "title": "IRIM Seminar: Restoring Dexterity in Telerobotics",
+      "issues": [],
+      "mapped_category": "seminar"
+    },
+    {
+      "id": "WIT-052",
+      "title": "Transfer Talks: Career & Résumé Workshop",
+      "issues": [],
+      "mapped_category": "workshop"
+    },
+    {
+      "id": "WIT-053",
+      "title": "IBB Breakfast Club: Intelligent Visual Engineering & AI",
+      "issues": [],
+      "mapped_category": "seminar"
+    },
+    {
+      "id": "WIT-054",
+      "title": "College of Computing Startup Meetup",
+      "issues": [],
+      "mapped_category": "career"
+    },
+    {
+      "id": "WIT-055",
+      "title": "Founders Friday: VinoBarrel Hardware/Software Startup",
+      "issues": [],
+      "mapped_category": "career"
+    },
+    {
+      "id": "WIT-056",
+      "title": "Fireside Chat: Candace Mitchell / AI in Beauty Tech",
+      "issues": [],
+      "mapped_category": "career"
+    },
+    {
+      "id": "WIT-057",
+      "title": "FORGE AI Summit Day 1 — Foundations",
+      "issues": [],
+      "mapped_category": "conference"
+    },
+    {
+      "id": "WIT-058",
+      "title": "FORGE AI Summit Day 2 — Showcases",
+      "issues": [],
+      "mapped_category": "conference"
+    },
+    {
+      "id": "WIT-059",
+      "title": "FORGE AI Summit Day 3 — Challenge",
+      "issues": [],
+      "mapped_category": "conference"
+    },
+    {
+      "id": "WIT-060",
+      "title": "Material AI: Beyond Human-Centered Computing Lecture",
+      "issues": [],
+      "mapped_category": "seminar"
+    },
+    {
+      "id": "WIT-061",
+      "title": "BDBI Student AI Project Demo Day",
+      "issues": [],
+      "mapped_category": "showcase"
+    },
+    {
+      "id": "WIT-062",
+      "title": "AI for Probing Dark Matter Seminar",
+      "issues": [],
+      "mapped_category": "seminar"
+    },
+    {
+      "id": "WIT-063",
+      "title": "GRIP International Research & Internship Info Session",
+      "issues": [],
+      "mapped_category": "seminar"
+    },
+    {
+      "id": "WIT-064",
+      "title": "Digital Transformation in Manufacturing 2026",
+      "issues": [],
+      "mapped_category": "conference"
+    }
+  ],
+  "source_metadata": {
+    "schema_status": "DRAFT — NOT APPROVED",
+    "exported_at_utc": "2026-11-13T04:56:13+00:00",
+    "warning": "Do not import into staging until final schema mapping, eligibility and editorial approval."
+  }
+}
