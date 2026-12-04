@@ -1,0 +1,98 @@
+﻿id,level,field,code,detail
+WIT-001,review,event_date,event_date_unconfirmed,Original value: Not scheduled
+WIT-002,warning,deadline,past_deadline,Deadline 2026-10-31 is before 2026-12-04
+WIT-002,review,event_date,event_date_unconfirmed,Original value: Not scheduled
+WIT-003,warning,deadline,past_deadline,Deadline 2026-11-30 is before 2026-12-04
+WIT-003,review,event_date,event_date_unconfirmed,Original value: Not scheduled
+WIT-004,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-004,review,event_date,event_date_unconfirmed,Original value: Not scheduled
+WIT-005,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-005,review,event_date,event_date_unconfirmed,Original value: Not scheduled
+WIT-006,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-006,review,event_date,event_date_unconfirmed,Original value: Not scheduled
+WIT-007,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-007,review,event_date,event_date_unconfirmed,Original value: Not scheduled
+WIT-008,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-008,review,event_date,event_date_unconfirmed,Original value: Not scheduled
+WIT-009,warning,event_date,past_event,Event date 2026-10-28 is before 2026-12-04
+WIT-009,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-010,warning,event_date,past_event,Event date 2026-11-03 is before 2026-12-04
+WIT-010,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-011,warning,event_date,past_event,Event date 2026-11-09 is before 2026-12-04
+WIT-011,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-012,warning,event_date,past_event,Event date 2026-11-13 is before 2026-12-04
+WIT-012,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-013,warning,event_date,past_event,Event date 2026-10-27 is before 2026-12-04
+WIT-013,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-014,warning,event_date,past_event,Event date 2026-10-28 is before 2026-12-04
+WIT-014,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-015,warning,event_date,past_event,Event date 2026-10-28 is before 2026-12-04
+WIT-015,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-016,warning,event_date,past_event,Event date 2026-11-02 is before 2026-12-04
+WIT-016,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-017,warning,event_date,past_event,Event date 2026-11-03 is before 2026-12-04
+WIT-017,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-018,warning,event_date,past_event,Event date 2026-11-04 is before 2026-12-04
+WIT-018,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-019,warning,event_date,past_event,Event date 2026-11-12 is before 2026-12-04
+WIT-019,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-020,warning,event_date,past_event,Event date 2026-11-03 is before 2026-12-04
+WIT-020,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-021,review,event_date,event_date_unconfirmed,Original value: Not scheduled
+WIT-022,review,event_date,event_date_unconfirmed,Original value: Not scheduled
+WIT-023,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-023,review,event_date,event_date_unconfirmed,Original value: Not scheduled
+WIT-024,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-024,review,event_date,event_date_unconfirmed,Original value: Not scheduled
+WIT-025,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-025,review,event_date,event_date_unconfirmed,Original value: Not scheduled
+WIT-026,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-026,review,event_date,event_date_unconfirmed,Original value: Not scheduled
+WIT-027,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-027,review,event_date,event_date_unconfirmed,Original value: Not scheduled
+WIT-028,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-028,review,event_date,event_date_unconfirmed,Original value: Not scheduled
+WIT-029,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-029,review,event_date,event_date_unconfirmed,Original value: Not scheduled
+WIT-030,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-030,review,event_date,event_date_unconfirmed,Original value: Not scheduled
+WIT-031,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-031,review,event_date,event_date_unconfirmed,Original value: Not scheduled
+WIT-032,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-032,review,event_date,event_date_unconfirmed,Original value: Not scheduled
+WIT-033,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-033,review,event_date,event_date_unconfirmed,Original value: Not scheduled
+WIT-034,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-034,review,event_date,event_date_unconfirmed,Original value: Not scheduled
+WIT-035,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-035,review,event_date,event_date_unconfirmed,Original value: Not scheduled
+WIT-036,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-036,review,event_date,event_date_unconfirmed,Original value: Not scheduled
+WIT-037,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-037,review,event_date,event_date_unconfirmed,Original value: Not scheduled
+WIT-038,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-038,review,event_date,event_date_unconfirmed,Original value: Not scheduled
+WIT-039,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-039,review,event_date,event_date_unconfirmed,Original value: Not scheduled
+WIT-040,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-040,review,event_date,event_date_unconfirmed,Original value: Not scheduled
+WIT-041,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-041,review,event_date,event_date_unconfirmed,Original value: Not scheduled
+WIT-042,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-042,review,event_date,event_date_unconfirmed,Original value: Not scheduled
+WIT-043,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-043,review,event_date,event_date_unconfirmed,Original value: Not scheduled
+WIT-044,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-044,review,event_date,event_date_unconfirmed,Original value: Not scheduled
+WIT-045,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-045,review,event_date,event_date_unconfirmed,Original value: Not scheduled
+WIT-046,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-046,review,event_date,event_date_unconfirmed,Original value: Not scheduled
+WIT-047,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-047,review,event_date,event_date_unconfirmed,Original value: Not scheduled
+WIT-048,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-048,review,event_date,event_date_unconfirmed,Original value: Not scheduled
+WIT-049,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-049,review,event_date,event_date_unconfirmed,Original value: Not scheduled
+WIT-050,review,deadline,deadline_unconfirmed,Original value: Not announced
+WIT-050,review,event_date,event_date_unconfirmed,Original value: Not scheduled
