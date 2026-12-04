@@ -7,7 +7,7 @@ const page = root.dataset.page;
 const pages = import.meta.glob(['./*.jsx', '!./SiteChrome.jsx', '!./BlankListings.jsx']);
 
 async function renderPage() {
-  const Page = page === 'quiz' ? null : (await pages[`./${page}.jsx`]()).default;
+  const Page = (await pages[`./${page}.jsx`]()).default;
   createRoot(root).render(<App Page={Page} />);
 }
 
@@ -20,8 +20,8 @@ function App({ Page }) {
   return (
     <>
       <Header page={page} />
-      {Page && <Page />}
-      {page !== 'index' && page !== 'quiz' && <Footer />}
+      <Page />
+      {page !== 'index' && <Footer />}
     </>
   );
 }
