@@ -1,21 +1,20 @@
 {
-  "checked_on": "2026-11-13",
-  "records": 64,
+  "checked_on": "2026-12-04",
+  "records": 50,
   "issues_by_level": {
-    "review": 114,
-    "warning": 13
+    "review": 83,
+    "warning": 14
   },
   "issues_by_code": {
-    "event_date_unconfirmed": 39,
-    "link_inconclusive": 20,
-    "deadline_unconfirmed": 55,
-    "past_event": 11,
-    "past_deadline": 2
+    "event_date_unconfirmed": 38,
+    "past_deadline": 2,
+    "deadline_unconfirmed": 45,
+    "past_event": 12
   },
   "http_link_checks": {
-    "links_tested": 10,
-    "unique_links_tested": 10,
-    "link_checks_enabled": true
+    "links_tested": 0,
+    "unique_links_tested": 0,
+    "link_checks_enabled": false
   },
   "disclaimer": "Not an approval to publish/import. All data is in draft review; HTTP checks do not confirm URL content matches opportunity."
 }
