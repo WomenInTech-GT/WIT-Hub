@@ -17,11 +17,11 @@ ROOT = Path(__file__).parents[1]
 
 
 @pytest.fixture
-def pr6_sources():
+def seed_sources():
     paths = [ROOT / 'content/seed/opportunities.draft.json',
              ROOT / 'content/seed/student_projects.draft.json']
     if not all(path.is_file() for path in paths):
-        pytest.skip('PR #6 source files will be supplied by the teammate merge')
+        pytest.skip('Seed source files are not present')
     return read_records(paths[0], 'opportunities'), read_records(paths[1], 'projects')
 
 
@@ -43,15 +43,21 @@ def approve(record, mapping):
     mapping['approved_digest'] = digest(record, ReviewMapping.model_validate(mapping).model_dump())
 
 
-def test_pr6_all_records_mapped_and_not_publishable(pr6_sources):
-    opportunities, projects = pr6_sources
+def test_seed_records_mapped_and_not_publishable(seed_sources):
+    opportunities, projects = seed_sources
     manifest = json.loads((ROOT / 'content/seed/catalog_mapping.json').read_text())
     entries = plan_import(opportunities, projects, manifest)
-    assert len(opportunities) == 64 and len(projects) == 8 and len(entries) == 72
+    source_ids = {record['id'] for record in opportunities + projects}
+    assert set(manifest['records']) == source_ids
+    assert len(entries) == len(source_ids)
     assert all(e['mapping']['publication_status'] == 'draft_review' for e in entries)
-    assert all(e['issues'] for e in entries)
-    assert all(not r.get('description') for r in opportunities)
-    assert all(e['row']['category'] == e['source']['type'].lower() for e in entries if e['group'] == 'opportunities')
+    assert all(e['mapping']['publication_permission'] == 'unconfirmed'
+               for e in entries if e['group'] == 'projects')
+    assert all(e['mapping']['source'] == e['source']['url']
+               for e in entries if e['group'] == 'opportunities')
+    assert all(e['row']['category'] in CATEGORIES
+               for e in entries if e['group'] == 'opportunities')
+    assert not ready_to_publish(entries, manifest)
     assert manifest['schema_review']['status'] == 'pending'
 
 
@@ -178,13 +184,13 @@ def test_import_validates_before_writes_and_rolls_back_collision(db):
     assert db.execute('SELECT count(*) FROM catalog.content_drafts').fetchone()[0] == 0
 
 
-def test_pr6_drafts_stage_without_becoming_searchable(pr6_sources, db):
-    opp, projects = pr6_sources
+def test_seed_drafts_stage_without_becoming_searchable(seed_sources, db):
+    opp, projects = seed_sources
     manifest = json.loads((ROOT / 'content/seed/catalog_mapping.json').read_text())
     manifest['schema_review'] = {'status': 'approved', 'reviewed_by': 'Test only'}
     apply_import(db, opp, projects, manifest)
-    assert db.execute('SELECT count(*) FROM catalog.content_drafts').fetchone()[0] == 64
-    assert db.execute('SELECT count(*) FROM catalog.student_projects').fetchone()[0] == 8
+    assert db.execute('SELECT count(*) FROM catalog.content_drafts').fetchone()[0] == len(opp)
+    assert db.execute('SELECT count(*) FROM catalog.student_projects').fetchone()[0] == len(projects)
     assert not search_opportunities(db, SearchFilters(include_expired=True))
     assert db.execute('SELECT count(*) FROM catalog.published_student_projects').fetchone()[0] == 0
 

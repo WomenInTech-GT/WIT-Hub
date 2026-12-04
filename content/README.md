@@ -2,7 +2,7 @@
 
 This directory holds content assets and source markdown files for the digital experience.
 
-The [draft seed and catalog import workflow](seed/README.md) now supports PR #6's
+The [draft seed and catalog import workflow](seed/README.md) supports the current
 opportunities and student projects. Draft JSON is editorial input, not public search
 content. Schema and record approvals remain pending until the team reviews them.
 For the frontend, run `python -m scripts.export_public_catalog` from the repository
