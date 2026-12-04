@@ -29,3 +29,20 @@ exporter validates the records using the catalog import workflow and writes only
 approved, valid internships, events, and projects to this file. Review the generated
 diff, then build the frontend from this directory. The current seed catalog has no
 approved records, so the public file is intentionally empty until reviews are complete.
+
+## Unverified demo preview
+
+For a demo, build a separate preview asset from draft records:
+
+```sh
+python -m scripts.export_demo_catalog
+```
+
+Open the homepage or a catalog page with `?demo=1` (for example,
+`index.html?demo=1`). The normal catalog remains approved-only; demo mode uses a
+separate file and labels every listing as unverified. Draft content may be incomplete
+or out of date, and student-project publication permission remains unconfirmed.
+The demo JSON is a public static asset and can be fetched directly without the UI
+label. Do not deploy it to an internet-facing host unless the team has confirmed that
+the draft contents are okay to disclose; remove `public/content/catalog.demo.json`
+after the demo.

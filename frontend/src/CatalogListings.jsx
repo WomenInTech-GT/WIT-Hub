@@ -14,7 +14,7 @@ function formatDate(value) {
     return new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(date);
 }
 
-function ListingCard({ item, page, index }) {
+function ListingCard({ item, page, index, isDemo }) {
     const tone = ['mint', 'lilac', 'peach', 'butter'][index % 4];
     const date = formatDate(page === 'events' ? item.start_date : item.deadline_date);
     const metadata = page === 'projects'
@@ -27,7 +27,7 @@ function ListingCard({ item, page, index }) {
         <article className="preview-card">
             <div className={`preview-card-art ${tone}`} aria-hidden="true">
                 <span>{page === 'projects' ? '↗' : page === 'events' ? '✳' : '⌘'}</span>
-                <span className="preview-card-label">{page.slice(0, -1).toUpperCase()}</span>
+                <span className="preview-card-label">{isDemo ? 'DEMO · UNVERIFIED' : page.slice(0, -1).toUpperCase()}</span>
             </div>
             <div className="preview-card-body">
                 <span className="tag">{item.category}</span>
@@ -46,7 +46,7 @@ function ListingCard({ item, page, index }) {
 }
 
 export default function CatalogListings({ page }) {
-    const { catalog, status, error, retry } = usePublishedCatalog();
+    const { catalog, isDemo, status, error, retry } = usePublishedCatalog();
     const [category, setCategory] = useState('all');
     const [query, setQuery] = useState('');
     const items = catalog[page];
@@ -85,6 +85,13 @@ export default function CatalogListings({ page }) {
                 </label>
             </div>
 
+            {isDemo && (
+                <div className="preview-note demo-preview-note" role="note">
+                    <span aria-hidden="true">!</span>
+                    <p><strong>Unverified demo preview.</strong> These draft listings are for demonstration only; details may be incomplete or out of date. They have not been approved for publication, and student-project publication permission is unconfirmed.</p>
+                </div>
+            )}
+
             {categories.length > 0 && (
                 <div className="preview-category-tabs" role="group" aria-label={`Filter ${page} by category`}>
                     <button
@@ -109,22 +116,22 @@ export default function CatalogListings({ page }) {
                 </div>
             )}
 
-            {status === 'loading' && <p className="catalog-status" role="status">Loading published {page}…</p>}
+            {status === 'loading' && <p className="catalog-status" role="status">Loading {isDemo ? 'demo' : 'published'} {page}…</p>}
             {status === 'error' && (
                 <div className="catalog-error" role="alert">
-                    <p>Published content could not be loaded: {error}</p>
+                    <p>Catalog content could not be loaded: {error}</p>
                     <button type="button" onClick={retry}>Try again</button>
                 </div>
             )}
             {status === 'success' && filteredItems.length > 0 && (
                 <div className={`preview-card-grid preview-card-grid-${page}`}>
-                    {filteredItems.map((item, index) => <ListingCard key={item.id} item={item} page={page} index={index} />)}
+                    {filteredItems.map((item, index) => <ListingCard key={item.id} item={item} page={page} index={index} isDemo={isDemo} />)}
                 </div>
             )}
             {status === 'success' && filteredItems.length === 0 && (
                 <p className="preview-empty" role="status">
                     {items.length === 0
-                        ? `No published ${page} yet. Approved content will appear here.`
+                        ? isDemo ? `No ${page} listings are included in this demo preview.` : `No published ${page} yet. Approved content will appear here.`
                         : `No ${page} match that search. Try another keyword or category.`}
                 </p>
             )}

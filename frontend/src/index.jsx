@@ -31,7 +31,7 @@ const resources = [
     },
 ];
 
-function OpportunityCard({ opportunity, index }) {
+function OpportunityCard({ opportunity, index, isDemo }) {
     const tone = ['mint', 'lilac', 'peach', 'butter'][index % 4];
     const icon = opportunity.type === 'Events' ? '✳' : opportunity.type === 'Projects' ? '↗' : '⌘';
     const dateValue = opportunity.type === 'Events' ? opportunity.start_date : opportunity.deadline_date;
@@ -45,7 +45,7 @@ function OpportunityCard({ opportunity, index }) {
         <article className="card opportunity-card">
             <div className={`opportunity-art ${tone}`} aria-hidden="true">
                 <span>{icon}</span>
-                <span className="preview-sticker">CURATED</span>
+                <span className="preview-sticker">{isDemo ? 'UNVERIFIED DEMO' : 'CURATED'}</span>
             </div>
             <div className="card-body">
                 <span className="tag">{opportunity.type}</span>
@@ -63,18 +63,25 @@ function OpportunityCard({ opportunity, index }) {
 }
 
 export default function Page() {
+    const { catalog, isDemo, status, error, retry } = usePublishedCatalog();
     const [query, setQuery] = useState('');
-    const [category, setCategory] = useState(categories[0]);
-    const { catalog, status, error, retry } = usePublishedCatalog();
+    const [category, setCategory] = useState(isDemo ? 'All demo listings' : categories[0]);
     const opportunities = useMemo(() => [
         ...catalog.internships.map((item) => ({ ...item, type: 'Internships' })),
         ...catalog.events.map((item) => ({ ...item, type: 'Events' })),
         ...catalog.projects.map((item) => ({ ...item, type: 'Projects' })),
+        ...catalog.opportunities.map((item) => ({ ...item, type: 'Opportunities' })),
+        ...catalog.programs.map((item) => ({ ...item, type: 'Programs' })),
+        ...catalog.resources.map((item) => ({ ...item, type: 'Resources' })),
     ], [catalog]);
+    const allCategory = isDemo ? 'All demo listings' : categories[0];
+    const filterCategories = isDemo
+        ? [allCategory, ...new Set(opportunities.map((item) => item.type))]
+        : categories;
     const filteredOpportunities = useMemo(() => {
         const normalizedQuery = query.trim().toLowerCase();
         return opportunities.filter((opportunity) => {
-            const matchesCategory = category === categories[0] || opportunity.type === category;
+            const matchesCategory = category === allCategory || opportunity.type === category;
             const searchableText = [
                 opportunity.type,
                 opportunity.title,
@@ -88,7 +95,7 @@ export default function Page() {
             ].filter(Boolean).join(' ').toLowerCase();
             return matchesCategory && searchableText.includes(normalizedQuery);
         });
-    }, [category, opportunities, query]);
+    }, [allCategory, category, opportunities, query]);
 
     return (<>
         <main className="container">
@@ -111,7 +118,7 @@ export default function Page() {
                         />
                         <button aria-label="Search">→</button>
                     </form>
-                    <a className="help" href="quiz.html">✧ &nbsp; Not sure where to start? &nbsp;Find something for me →</a>
+                    <a className="help" href={`quiz.html${isDemo ? '?demo=1' : ''}`}>✧ &nbsp; Not sure where to start? &nbsp;Find something for me →</a>
                 </div>
                 <div className="hero-visual">
                     <img src={imagePhoto} alt="Students spending time together on campus" />
@@ -127,13 +134,16 @@ export default function Page() {
                 <div className="section-heading">
                     <h2>Small steps. Real possibilities.</h2><a href="#cards">Explore all opportunities →</a>
                 </div>
-                <div className="preview-note" role="note">
+                <div className={`preview-note${isDemo ? ' demo-preview-note' : ''}`} role="note">
                     <span aria-hidden="true">✳</span>
-                    <p><strong>Only approved content is shown.</strong> Listings appear here after editorial review and approval.</p>
+                    <p>{isDemo
+                        ? <><strong>Unverified demo preview.</strong> These draft listings are for demonstration only; details may be incomplete or out of date. They have not been approved for publication, and student-project publication permission is unconfirmed.</>
+                        : <><strong>Only approved content is shown.</strong> Listings appear here after editorial review and approval.</>}
+                    </p>
                 </div>
                 <div className="filters">
                     <div className="tabs" role="group" aria-label="Filter opportunities by category">
-                        {categories.map((item) => (
+                        {filterCategories.map((item) => (
                             <button
                                 key={item}
                                 className={category === item ? 'active' : ''}
@@ -147,30 +157,30 @@ export default function Page() {
                     </div>
                     <small>◉ &nbsp;Curated by women in tech</small>
                 </div>
-                {status === 'loading' && <p className="catalog-status" role="status">Loading approved opportunities…</p>}
+                {status === 'loading' && <p className="catalog-status" role="status">Loading {isDemo ? 'demo' : 'approved'} opportunities…</p>}
                 {status === 'error' && (
                     <div className="catalog-error" role="alert">
-                        <p>Approved content could not be loaded: {error}</p>
+                        <p>Catalog content could not be loaded: {error}</p>
                         <button type="button" onClick={retry}>Try again</button>
                     </div>
                 )}
                 {status === 'success' && filteredOpportunities.length > 0 && (
-                    <div className="cards" id="cards" aria-label="Approved opportunities">
+                    <div className="cards" id="cards" aria-label={isDemo ? 'Unverified demo listings' : 'Approved opportunities'}>
                         {filteredOpportunities.map((opportunity, index) => (
-                            <OpportunityCard key={opportunity.id} opportunity={opportunity} index={index} />
+                            <OpportunityCard key={opportunity.id} opportunity={opportunity} index={index} isDemo={isDemo} />
                         ))}
                     </div>
                 )}
                 {status === 'success' && filteredOpportunities.length === 0 && (
                     <p className="opportunity-empty" role="status">
                         {opportunities.length === 0
-                            ? 'No published opportunities yet. Approved content will appear here.'
+                            ? isDemo ? 'No draft listings are available for this demo.' : 'No published opportunities yet. Approved content will appear here.'
                             : 'No matches yet. Try another search or category.'}
                     </p>
                 )}
                 {status === 'success' && opportunities.length > 0 && (
                     <p className="opportunity-count" role="status" aria-live="polite">
-                        Showing {filteredOpportunities.length} of {opportunities.length} approved listings
+                        Showing {filteredOpportunities.length} of {opportunities.length} {isDemo ? 'demo listings' : 'approved listings'}
                     </p>
                 )}
             </section>
@@ -194,7 +204,7 @@ export default function Page() {
                 </div>
                 <div className="resource-grid">
                     {resources.map((resource) => (
-                        <a className="resource" href={resource.href} key={resource.title}>
+                        <a className="resource" href={isDemo ? `${resource.href}?demo=1` : resource.href} key={resource.title}>
                             <span className="resource-icon" aria-hidden="true">{resource.icon}<i>↗</i></span>
                             <span className="resource-label">{resource.label}</span>
                             <h3>{resource.title}</h3>
@@ -207,13 +217,13 @@ export default function Page() {
         </main>
         <footer id="about">
             <div className="container footer-content">
-                <a className="logo" href="index.html"><span className="logo-icon">↗</span><span>The Hub<small>by Women in Tech</small></span></a>
+                <a className="logo" href={`index.html${isDemo ? '?demo=1' : ''}`}><span className="logo-icon">↗</span><span>The Hub<small>by Women in Tech</small></span></a>
                 <p>Build. Connect. Grow.</p>
                 <nav aria-label="Footer navigation">
-                    <a href="career-resources.html">Career Resources</a>
-                    <a href="internships.html">Internships</a>
-                    <a href="events.html">Events</a>
-                    <a href="projects.html">Projects</a>
+                    <a href={`career-resources.html${isDemo ? '?demo=1' : ''}`}>Career Resources</a>
+                    <a href={`internships.html${isDemo ? '?demo=1' : ''}`}>Internships</a>
+                    <a href={`events.html${isDemo ? '?demo=1' : ''}`}>Events</a>
+                    <a href={`projects.html${isDemo ? '?demo=1' : ''}`}>Projects</a>
                 </nav>
             </div>
         </footer>

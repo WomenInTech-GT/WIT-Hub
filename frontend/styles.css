@@ -875,6 +875,17 @@ main:has(:is(.cards, .guide-grid, .listing-grid, .resource-grid, .team-grid)) + 
     color: #4b4935;
 }
 
+.demo-preview-note {
+    border-color: #d7a849;
+    background: #fff3d4;
+    color: #59451a;
+}
+
+.demo-preview-note > span,
+.demo-preview-note strong {
+    color: #69430a;
+}
+
 .tabs button {
     border: 1px solid var(--line);
     border-radius: 25px;
