@@ -10,6 +10,7 @@ from pydantic import ValidationError
 from scripts.import_catalog import (
     CATEGORIES, ReviewMapping, apply_import, digest, plan_import, read_records, ready_to_publish,
 )
+from scripts.export_demo_catalog import build_demo_catalog
 from search.service import SearchFilters, StudentProfile, search_opportunities
 from tests.test_search_postgres import db
 
@@ -59,6 +60,21 @@ def test_seed_records_mapped_and_not_publishable(seed_sources):
                for e in entries if e['group'] == 'opportunities')
     assert not ready_to_publish(entries, manifest)
     assert manifest['schema_review']['status'] == 'pending'
+
+
+def test_demo_export_contains_only_labeled_drafts(seed_sources):
+    opportunities, projects = seed_sources
+    manifest = json.loads((ROOT / 'content/seed/catalog_mapping.json').read_text())
+
+    demo = build_demo_catalog(opportunities, projects, manifest)
+    collections = ('internships', 'events', 'projects', 'opportunities', 'programs', 'resources')
+    entries = [item for collection in collections for item in demo[collection]]
+
+    assert demo['demo_only'] is True
+    assert 'Unverified demo preview' in demo['notice']
+    assert len(entries) == len(opportunities) + len(projects)
+    assert all(item['publication_status'] == 'draft_review' for item in entries)
+    assert all(item['publication_permission'] == 'unconfirmed' for item in demo['projects'])
 
 
 def test_mapping_preserves_precision_and_eligibility():
