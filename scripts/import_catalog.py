@@ -1,4 +1,4 @@
-"""Validate PR #6 drafts and their record-level review mapping; dry-run by default.
+"""Validate seed drafts and their record-level review mapping; dry-run by default.
 
 Run from the repository root: python -m scripts.import_catalog --help.
 Only --apply connects to PostgreSQL. It requires a reviewed schema manifest.

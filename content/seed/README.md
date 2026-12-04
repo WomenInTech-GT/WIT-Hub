@@ -1,31 +1,32 @@
 # Draft source and catalog import
 
-Source: [PR #6](https://github.com/WomenInTech-GT/WIT-Hub/pull/6),
-head `dcf62127a0e30524a0c02c13355f43af52d0968c`.
-The source JSON/CSV and export/validation scripts are intentionally absent here:
-they will arrive through the teammate's PR merge. This change contains only the
-new mapping, import, publication controls and related tests/documentation.
-Descriptions can be supplied in the mapping without modifying teammate-owned
-files. Missing descriptions remain publication blockers. The teammate's exporter
-would need separate Description-column support if descriptions are authored in CSV.
-No live links, dates, eligibility or permissions have been independently verified.
-`catalog_import_review.json` is a historical report generated while the source
-snapshot was available: 72 records, zero approved. Regenerate it after the merge;
-its digests are not current approvals. Source-dependent tests and the CI preview
-skip until both seed JSON files are present; synthetic importer tests still run.
+The current seed contains 50 opportunities and eight student projects. The
+opportunity file identifies the current 50-entry Content Library CSV as the source
+of truth; the previous 64-entry JSON used different ID/title assignments. The
+record mappings have been rebuilt to match the current IDs and source URLs.
+
+All records remain `draft_review`; project publication permission remains
+`unconfirmed`; and `schema_review.status` remains `pending`. The source metadata
+also warns that 30 descriptions are unexpanded summaries, organizer mapping is
+provisional, and links, dates, timezones, content kinds and other facts need review.
+Do not treat the provisional mapping as editorial approval or publish these records.
+Keep this seed in dry-run mode; do not apply it to staging until the source warning
+is resolved and an authorized schema reviewer explicitly approves the mapping.
+`catalog_import_review.json` is the current dry-run report, not an approval record.
 
 ## Review the mapping
 
-`catalog_mapping.json` contains a proposed entry for every one of the 64 opportunity
-records and eight projects. No record is approved. Tina still needs to verify
-the schema, expressed by `schema_review.status: pending`.
+`catalog_mapping.json` contains a provisional entry for every one of the 50
+opportunity records and eight projects. No record is approved. The schema remains
+pending review, expressed by `schema_review.status: pending`.
 
 - `id`, `title`, `url` map directly; `organizer` becomes `organization`.
-- `type` is preserved as a specific lowercase `category`; migration 004 adds
-  the required vocabulary. `content_kind` is chosen per record, not inferred
-  at import time. Directories are resources; ongoing initiatives are programs;
-  scheduled occurrences are events; applications/awards are opportunities.
-  A student-project showcase event is distinct from the projects it showcases.
+- The current mapping's `category` and `content_kind` values are provisional
+  reconciliations to the new source records, not verified editorial decisions.
+  Migration 004 adds the catalog vocabulary. Review the classification of every
+  record before approving the schema. Directories may be resources; ongoing
+  initiatives programs; scheduled occurrences events; applications/awards
+  opportunities. A team listing is distinct from a student-project showcase.
 - `topics` becomes normalized `tags`. No subject is assumed to be an eligible major.
 - `description` comes from source JSON or the mapping's reviewed description.
   Do not copy editorial warnings into public descriptions or fabricate facts.
@@ -55,8 +56,8 @@ the schema, expressed by `schema_review.status: pending`.
 Use an installed Python environment with `backend/requirements.txt`, or prefix
 the `python` commands below with `uv run --with-requirements backend/requirements.txt`.
 Neither Python, uv nor psql is assumed to be preinstalled.
-The default paths require PR #6 to be merged first. Alternatively supply your own
-files using `--opportunities`, `--projects` and a matching `--mapping` manifest.
+Alternatively supply your own files using `--opportunities`, `--projects` and a
+matching `--mapping` manifest.
 
 ```powershell
 # Offline preview: no database connection or writes.
@@ -69,9 +70,10 @@ python -m scripts.import_catalog --check-ready
 
 The import report lists each record's blockers and `approval_digest`. A successful
 dry run only means the source and manifest can be processed; it is not approval.
-The teammate's exporter and source QA commands will be available after PR #6 merges.
-The importer independently checks missing descriptions and duplicate IDs. HTTP
-success alone never verifies that a listing's facts or eligibility are correct.
+The approved-only static exporter is available as
+`python -m scripts.export_public_catalog`. The importer independently checks
+missing descriptions and duplicate IDs. HTTP success alone never verifies that a
+listing's facts or eligibility are correct.
 
 ## Apply and publish only after review
 
