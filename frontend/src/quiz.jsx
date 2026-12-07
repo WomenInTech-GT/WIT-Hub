@@ -1,4 +1,5 @@
 import React from 'react';
+import { catalogModeHref } from './publishedCatalog.js';
 
 const interests = ['Design & UX', 'Building things', 'Data & AI', 'Community', 'Still exploring'];
 
@@ -28,7 +29,7 @@ export default function Page() {
                 </div>
                 <div className="quiz-preview-footer">
                     <p>This is a design preview. Personalized matching isn’t available just yet.</p>
-                    <a className="button" href="index.html#opportunities">Browse sample opportunities <span aria-hidden="true">→</span></a>
+                    <a className="button" href={`${catalogModeHref('index.html')}#opportunities`}>Browse sample opportunities <span aria-hidden="true">→</span></a>
                 </div>
             </section>
             <section className="resources quiz-next-steps" aria-labelledby="quiz-next-title">
@@ -37,21 +38,21 @@ export default function Page() {
                     <h2 id="quiz-next-title">You can still explore.</h2>
                 </div>
                 <div className="resource-grid">
-                    <a className="resource" href="career-resources.html">
+                    <a className="resource" href={catalogModeHref('career-resources.html')}>
                         <span className="resource-icon" aria-hidden="true">✎</span>
                         <span className="resource-label">CAREER RESOURCES</span>
                         <h3>Find a little guidance</h3>
                         <p>Explore sample guides for résumés, portfolios, and getting started.</p>
                         <small>Browse resources →</small>
                     </a>
-                    <a className="resource" href="events.html">
+                    <a className="resource" href={catalogModeHref('events.html')}>
                         <span className="resource-icon" aria-hidden="true">✳</span>
                         <span className="resource-label">EVENTS</span>
                         <h3>Meet your community</h3>
                         <p>See examples of ways to learn, connect, and find your people.</p>
                         <small>Explore events →</small>
                     </a>
-                    <a className="resource" href="projects.html">
+                    <a className="resource" href={catalogModeHref('projects.html')}>
                         <span className="resource-icon" aria-hidden="true">↗</span>
                         <span className="resource-label">PROJECTS</span>
                         <h3>Make something yours</h3>

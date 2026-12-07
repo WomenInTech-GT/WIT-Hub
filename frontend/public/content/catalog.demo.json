@@ -1,8 +1,8 @@
 {
   "version": 1,
   "demo_only": true,
-  "notice": "Unverified demo preview. These draft listings have not been approved; details may be incomplete or out of date. Student-project publication permission is unconfirmed.",
-  "generated_at": "2026-12-04T22:15:19.459456+00:00",
+  "notice": "Unverified demo preview. These draft listings have not been approved; details may be incomplete or out of date. Requester-confirmed project display permission does not mean the records are editorially approved.",
+  "generated_at": "2026-12-07T22:17:24.852010+00:00",
   "internships": [],
   "events": [
     {
@@ -234,8 +234,7 @@
         "printed electronics"
       ],
       "url": "https://news.gatech.edu/news/2025/03/13/convexity-wins-inventure-prize-electronics-3d-printer",
-      "publication_status": "draft_review",
-      "publication_permission": "unconfirmed"
+      "publication_status": "draft_review"
     },
     {
       "id": "PRJ-003",
@@ -251,8 +250,7 @@
         "software automation"
       ],
       "url": "https://news.gatech.edu/news/2026/03/12/ear-innovation-hearo-wins-inventure-prize-home-ear-exam",
-      "publication_status": "draft_review",
-      "publication_permission": "unconfirmed"
+      "publication_status": "draft_review"
     },
     {
       "id": "PRJ-001",
@@ -269,8 +267,7 @@
         "user-centered design"
       ],
       "url": "https://news.gatech.edu/news/2026/03/12/ear-innovation-hearo-wins-inventure-prize-home-ear-exam",
-      "publication_status": "draft_review",
-      "publication_permission": "unconfirmed"
+      "publication_status": "draft_review"
     },
     {
       "id": "PRJ-004",
@@ -287,8 +284,7 @@
         "estimation"
       ],
       "url": "https://news.gatech.edu/news/2026/01/05/home-cervical-cancer-screening-prototype-wins-i2p-showcase",
-      "publication_status": "draft_review",
-      "publication_permission": "unconfirmed"
+      "publication_status": "draft_review"
     },
     {
       "id": "PRJ-007",
@@ -304,8 +300,7 @@
         "wearable sensing"
       ],
       "url": "https://news.gatech.edu/news/2024/03/28/neurochamp-wins-2024-acc-inventure-prize",
-      "publication_status": "draft_review",
-      "publication_permission": "unconfirmed"
+      "publication_status": "draft_review"
     },
     {
       "id": "PRJ-008",
@@ -322,8 +317,7 @@
         "image-assisted fabrication"
       ],
       "url": "https://www.gatech.edu/news/2025/04/01/patchpals-pitches-wound-care-evolution-acc-inventure-prize",
-      "publication_status": "draft_review",
-      "publication_permission": "unconfirmed"
+      "publication_status": "draft_review"
     },
     {
       "id": "PRJ-002",
@@ -340,8 +334,7 @@
         "physical product design"
       ],
       "url": "https://news.gatech.edu/news/2026/01/05/home-cervical-cancer-screening-prototype-wins-i2p-showcase",
-      "publication_status": "draft_review",
-      "publication_permission": "unconfirmed"
+      "publication_status": "draft_review"
     },
     {
       "id": "PRJ-006",
@@ -358,8 +351,7 @@
         "wearable sensing"
       ],
       "url": "https://inventureprize.gatech.edu/team/stridelink",
-      "publication_status": "draft_review",
-      "publication_permission": "unconfirmed"
+      "publication_status": "draft_review"
     }
   ],
   "opportunities": [

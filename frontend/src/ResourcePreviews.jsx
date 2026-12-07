@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { catalogModeHref } from './publishedCatalog.js';
 
 const resources = [
     {
@@ -109,7 +110,7 @@ export default function ResourcePreviews() {
                                 <h3>{resource.title}</h3>
                                 <p>{resource.description}</p>
                                 <div className="preview-card-meta">{resource.details}</div>
-                                <a className="preview-card-link" href="quiz.html">
+                                <a className="preview-card-link" href={catalogModeHref('quiz.html')}>
                                     Find your next step <span aria-hidden="true">→</span>
                                 </a>
                             </div>

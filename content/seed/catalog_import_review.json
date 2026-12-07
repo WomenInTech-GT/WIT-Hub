@@ -3,7 +3,7 @@
   "records": 58,
   "ready_to_publish": false,
   "approved": 0,
-  "records_with_issues": 26,
+  "records_with_issues": 18,
   "schema_review": {
     "status": "pending",
     "reviewed_by": null
@@ -399,73 +399,57 @@
       "id": "PRJ-001",
       "collection": "projects",
       "status": "draft_review",
-      "issues": [
-        "publication_permission: explicit granted permission and evidence required before publishing"
-      ],
-      "approval_digest": "d25a378a2ec34227005bac4c399c898868b19ff14a2a6c10a0aec4aad3a624c8"
+      "issues": [],
+      "approval_digest": "81d8805ccd8508b801e03e9d997b70b2f9ae7b2e9307883befaac6d26873798e"
     },
     {
       "id": "PRJ-002",
       "collection": "projects",
       "status": "draft_review",
-      "issues": [
-        "publication_permission: explicit granted permission and evidence required before publishing"
-      ],
-      "approval_digest": "0535e509a2672781f6a4db0c322bb79f20a880dbd402203cf6f7bab4c1f03834"
+      "issues": [],
+      "approval_digest": "618b6350002bdee939e39cb91317371f7bdd547f4c9945681c49eb4deba7f856"
     },
     {
       "id": "PRJ-003",
       "collection": "projects",
       "status": "draft_review",
-      "issues": [
-        "publication_permission: explicit granted permission and evidence required before publishing"
-      ],
-      "approval_digest": "ae895dcff7ab59174942f598f04c7a555fce84bd14ffb5106b5615ae5defde17"
+      "issues": [],
+      "approval_digest": "b7849c0d46477182c8ee37b7ec9283015b5255b67f061c94d7fc5e92890d24af"
     },
     {
       "id": "PRJ-004",
       "collection": "projects",
       "status": "draft_review",
-      "issues": [
-        "publication_permission: explicit granted permission and evidence required before publishing"
-      ],
-      "approval_digest": "5d2883cbb11cc4cc40d88323a8fb703c0bb602ebd6c7ab010ce8a5d18d731716"
+      "issues": [],
+      "approval_digest": "0c83698db3553d74e8600c2e1b0eacc610687b3db3d54201582a5f2142983aef"
     },
     {
       "id": "PRJ-005",
       "collection": "projects",
       "status": "draft_review",
-      "issues": [
-        "publication_permission: explicit granted permission and evidence required before publishing"
-      ],
-      "approval_digest": "fd0baeafa24766df244695961f5dda934020e27d638806687e219b9e7ac13eb5"
+      "issues": [],
+      "approval_digest": "272b409cab2de62ff948a22ef07df2efff3981902f47ddb2080756c406e1fec2"
     },
     {
       "id": "PRJ-006",
       "collection": "projects",
       "status": "draft_review",
-      "issues": [
-        "publication_permission: explicit granted permission and evidence required before publishing"
-      ],
-      "approval_digest": "4623be37e2be8d17735f41be508df8ef1f5d71b9a5ca747aa53c597720033bc6"
+      "issues": [],
+      "approval_digest": "4aeea6ff7a10685e15ab3e0f9ecb45847158d1abd25a3a84741000d5945ff161"
     },
     {
       "id": "PRJ-007",
       "collection": "projects",
       "status": "draft_review",
-      "issues": [
-        "publication_permission: explicit granted permission and evidence required before publishing"
-      ],
-      "approval_digest": "df99a05ff8ff3824b75d3ca4330e796d0d41ae2aed3b334414fd7e707998a3a9"
+      "issues": [],
+      "approval_digest": "a41ea2b13a444ceab54349f5b332944d29a93dd4a594e2c395f228a9c685ef44"
     },
     {
       "id": "PRJ-008",
       "collection": "projects",
       "status": "draft_review",
-      "issues": [
-        "publication_permission: explicit granted permission and evidence required before publishing"
-      ],
-      "approval_digest": "72def41d308774ae142c5b9f6c9e357dd4d4e931c336c5fc014d48b0bde40323"
+      "issues": [],
+      "approval_digest": "4f15b31938dd863d00965a5e0a189e98b913fefbafd4cf10f90fbcd1acea3f38"
     }
   ]
 }

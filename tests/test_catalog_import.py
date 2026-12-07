@@ -52,7 +52,8 @@ def test_seed_records_mapped_and_not_publishable(seed_sources):
     assert set(manifest['records']) == source_ids
     assert len(entries) == len(source_ids)
     assert all(e['mapping']['publication_status'] == 'draft_review' for e in entries)
-    assert all(e['mapping']['publication_permission'] == 'unconfirmed'
+    assert all(e['mapping']['publication_permission'] == 'granted'
+               and e['mapping']['permission_evidence']
                for e in entries if e['group'] == 'projects')
     assert all(e['mapping']['source'] == e['source']['url']
                for e in entries if e['group'] == 'opportunities')
@@ -74,7 +75,17 @@ def test_demo_export_contains_only_labeled_drafts(seed_sources):
     assert 'Unverified demo preview' in demo['notice']
     assert len(entries) == len(opportunities) + len(projects)
     assert all(item['publication_status'] == 'draft_review' for item in entries)
-    assert all(item['publication_permission'] == 'unconfirmed' for item in demo['projects'])
+    assert all(manifest['records'][item['id']]['publication_permission'] == 'granted'
+               for item in demo['projects'])
+
+
+def test_demo_export_requires_project_permission_evidence(seed_sources):
+    opportunities, projects = seed_sources
+    manifest = json.loads((ROOT / 'content/seed/catalog_mapping.json').read_text())
+    manifest['records']['PRJ-001']['permission_evidence'] = None
+
+    with pytest.raises(ValueError, match='publication permission and evidence'):
+        build_demo_catalog(opportunities, projects, manifest)
 
 
 def test_mapping_preserves_precision_and_eligibility():
