@@ -5,13 +5,15 @@ opportunity file identifies the current 50-entry Content Library CSV as the sour
 of truth; the previous 64-entry JSON used different ID/title assignments. The
 record mappings have been rebuilt to match the current IDs and source URLs.
 
-All records remain `draft_review`; project publication permission remains
-`unconfirmed`; and `schema_review.status` remains `pending`. The source metadata
+All records remain `draft_review`; the requester confirmed public display permission
+for the projects, which is recorded in their mappings; and `schema_review.status`
+remains `pending`. The source metadata
 also warns that 30 descriptions are unexpanded summaries, organizer mapping is
 provisional, and links, dates, timezones, content kinds and other facts need review.
-Do not treat the provisional mapping as editorial approval or publish these records.
-Keep this seed in dry-run mode; do not apply it to staging until the source warning
-is resolved and an authorized schema reviewer explicitly approves the mapping.
+Do not treat the provisional mapping as editorial approval or apply these records
+to staging. The separate demo exporter may display them as visibly unverified drafts.
+Keep this seed in dry-run mode until the source warning is resolved and an authorized
+schema reviewer explicitly approves the mapping.
 `catalog_import_review.json` is the current dry-run report, not an approval record.
 
 ## Review the mapping
@@ -116,8 +118,10 @@ original category and source payload separately. Publication additionally requir
 `publication_permission: granted` and nonempty `permission_evidence`. Only approved,
 permitted projects appear in `catalog.published_student_projects`; they never enter
 opportunity search. A dedicated public project page/search API remains a separate
-product feature. The eight imported projects remain unconfirmed and unpublished.
+product feature. Display permission for the eight projects is requester-confirmed;
+they remain editorially unapproved and unpublished in the catalog.
 
-Do not host the draft seed directory as public site assets. Only export approved
-views if implementing a future static JSON search. No real records were published
-and no production database was changed by this implementation.
+Do not host the draft seed directory directly as public site assets. The demo
+exporter creates a separate, labeled preview; its public display permission does
+not constitute editorial approval. The approved catalog remains empty, and no
+production database was changed.

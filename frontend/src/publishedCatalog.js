@@ -94,7 +94,7 @@ export function usePublishedCatalog() {
     const [status, setStatus] = useState('loading');
     const [error, setError] = useState('');
     const [attempt, setAttempt] = useState(0);
-    const isDemo = new URLSearchParams(window.location.search).get('demo') === '1';
+    const isDemo = new URLSearchParams(window.location.search).get('approved') !== '1';
 
     useEffect(() => {
         const controller = new AbortController();
@@ -122,4 +122,14 @@ export function usePublishedCatalog() {
         error,
         retry: () => setAttempt((current) => current + 1),
     };
+}
+
+export function catalogModeHref(path) {
+    const search = new URLSearchParams(window.location.search);
+    const mode = search.get('approved') === '1'
+        ? 'approved=1'
+        : search.get('demo') === '1'
+            ? 'demo=1'
+            : '';
+    return mode ? `${path}?${mode}` : path;
 }

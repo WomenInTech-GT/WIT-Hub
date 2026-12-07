@@ -30,6 +30,14 @@ def build_demo_catalog(opportunities, projects, manifest):
 
         source = entry['source']
         if entry['group'] == 'projects':
+            permission_evidence = mapping['permission_evidence']
+            if (mapping['publication_permission'] != 'granted'
+                    or not isinstance(permission_evidence, str)
+                    or not permission_evidence.strip()):
+                raise ValueError(
+                    f"{entry['id']}: explicit publication permission and evidence "
+                    'are required for the public demo preview.'
+                )
             row = entry['row']
             catalog['projects'].append({
                 'id': row['id'],
@@ -43,7 +51,6 @@ def build_demo_catalog(opportunities, projects, manifest):
                 'technologies': row['technologies'],
                 'url': row['url'],
                 'publication_status': row['publication_status'],
-                'publication_permission': row['publication_permission'],
             })
             continue
 
@@ -85,8 +92,8 @@ def build_demo_catalog(opportunities, projects, manifest):
         'demo_only': True,
         'notice': (
             'Unverified demo preview. These draft listings have not been approved; '
-            'details may be incomplete or out of date. Student-project publication '
-            'permission is unconfirmed.'
+            'details may be incomplete or out of date. Requester-confirmed project '
+            'display permission does not mean the records are editorially approved.'
         ),
         'generated_at': datetime.now(timezone.utc).isoformat(),
         **catalog,

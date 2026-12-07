@@ -1,5 +1,6 @@
 import React from 'react';
 import mainaboutPhoto from '../images/mainabout.jpg';
+import { catalogModeHref } from './publishedCatalog.js';
 
 export default function Page() {
   return (<>
@@ -48,12 +49,6 @@ export default function Page() {
                     <p className="team-bio-placeholder">A short introduction from Livia is coming soon.</p>
                 </article>
                 <article className="team-card">
-                    <span className="team-avatar" aria-hidden="true">QT</span>
-                    <h3>Qiao Yi Tan</h3>
-                    <p className="team-role">Frontend Analytics</p>
-                    <p className="team-bio-placeholder">A short introduction from Qiao Yi is coming soon.</p>
-                </article>
-                <article className="team-card">
                     <span className="team-avatar" aria-hidden="true">JH</span>
                     <h3>Jiyeong Hong</h3>
                     <p className="team-role">Technical Content & Projects</p>
@@ -73,10 +68,10 @@ export default function Page() {
                 <h2>A little support. A world of possibilities.</h2>
                 <p>Explore something new, build on what you know, or find a place to begin. We're glad you're here.</p>
             </div>
-            <div><a className="button pale" href="career-resources.html">Explore career resources →</a><small>Find your next
+            <div><a className="button pale" href={catalogModeHref('career-resources.html')}>Explore career resources →</a><small>Find your next
                     step with us.</small></div>
         </section>
-        <p className="about-connect">Not sure where to begin? <a href="quiz.html">Find your next step →</a></p>
+        <p className="about-connect">Not sure where to begin? <a href={catalogModeHref('quiz.html')}>Find your next step →</a></p>
     </main>
 
   </>);

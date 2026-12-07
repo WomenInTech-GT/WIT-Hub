@@ -1,5 +1,6 @@
 import React from 'react';
 import ResourcePreviews from './ResourcePreviews.jsx';
+import { catalogModeHref } from './publishedCatalog.js';
 
 export default function Page() {
     return (
@@ -24,7 +25,7 @@ export default function Page() {
                     <p>Tell us about your interests and goals. We’ll help you find a next step that feels right for you.</p>
                 </div>
                 <div>
-                    <a className="button pale" href="quiz.html">Find my match →</a>
+                    <a className="button pale" href={catalogModeHref('quiz.html')}>Find my match →</a>
                     <small>5 quick questions · 2 minutes · No wrong answers</small>
                 </div>
             </section>

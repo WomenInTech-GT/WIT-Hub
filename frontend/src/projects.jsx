@@ -1,5 +1,6 @@
 import React from 'react';
 import CatalogListings from './CatalogListings.jsx';
+import { catalogModeHref } from './publishedCatalog.js';
 
 export default function Page() {
     return (
@@ -23,7 +24,7 @@ export default function Page() {
                     <strong>Start small. Make it yours.</strong>
                     <p>A project can be a great way to explore an idea and show what you can do.</p>
                 </div>
-                <a href="career-resources.html">Explore career resources →</a>
+                <a href={catalogModeHref('career-resources.html')}>Explore career resources →</a>
             </aside>
             <section className="career-cta">
                 <div>
@@ -32,7 +33,7 @@ export default function Page() {
                     <p>Find a project idea that fits your interests, experience, and goals.</p>
                 </div>
                 <div>
-                    <a className="button pale" href="quiz.html">Find my match →</a>
+                    <a className="button pale" href={catalogModeHref('quiz.html')}>Find my match →</a>
                     <small>5 quick questions · 2 minutes · No wrong answers</small>
                 </div>
             </section>

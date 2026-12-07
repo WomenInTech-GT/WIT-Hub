@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import imagePhoto from '../images/image.jpg';
-import { usePublishedCatalog } from './publishedCatalog.js';
+import { catalogModeHref, usePublishedCatalog } from './publishedCatalog.js';
 
 const categories = ['All opportunities', 'Events', 'Internships', 'Projects'];
 
@@ -118,7 +118,7 @@ export default function Page() {
                         />
                         <button aria-label="Search">→</button>
                     </form>
-                    <a className="help" href={`quiz.html${isDemo ? '?demo=1' : ''}`}>✧ &nbsp; Not sure where to start? &nbsp;Find something for me →</a>
+                    <a className="help" href={catalogModeHref('quiz.html')}>✧ &nbsp; Not sure where to start? &nbsp;Find something for me →</a>
                 </div>
                 <div className="hero-visual">
                     <img src={imagePhoto} alt="Students spending time together on campus" />
@@ -137,8 +137,8 @@ export default function Page() {
                 <div className={`preview-note${isDemo ? ' demo-preview-note' : ''}`} role="note">
                     <span aria-hidden="true">✳</span>
                     <p>{isDemo
-                        ? <><strong>Unverified demo preview.</strong> These draft listings are for demonstration only; details may be incomplete or out of date. They have not been approved for publication, and student-project publication permission is unconfirmed.</>
-                        : <><strong>Only approved content is shown.</strong> Listings appear here after editorial review and approval.</>}
+                        ? <><strong>Unverified draft preview.</strong> These listings have not been editorially approved; details may be incomplete or out of date. <a href="index.html?approved=1">View approved listings only.</a></>
+                        : <><strong>Only approved content is shown.</strong> Listings appear here after editorial review and approval. <a href="index.html">View the draft preview.</a></>}
                     </p>
                 </div>
                 <div className="filters">
@@ -193,18 +193,18 @@ export default function Page() {
                 </div>
                 <div className="match-action">
                     <div><span>Your interests</span><span>Your ambitions</span></div><a className="button pale"
-                        href="quiz.html">Find my match <b>→</b></a><small>5 quick questions · 2 minutes · No wrong
+                    href={catalogModeHref('quiz.html')}>Find my match <b>→</b></a><small>5 quick questions · 2 minutes · No wrong
                             answers</small>
                 </div>
             </section>
             <section className="resources" id="resources">
                 <p className="eyebrow">A LITTLE GUIDANCE GOES A LONG WAY</p>
                 <div className="section-heading">
-                    <h2>A little guidance goes a long way.</h2><a href="career-resources.html">All career resources →</a>
+                    <h2>A little guidance goes a long way.</h2><a href={catalogModeHref('career-resources.html')}>All career resources →</a>
                 </div>
                 <div className="resource-grid">
                     {resources.map((resource) => (
-                        <a className="resource" href={isDemo ? `${resource.href}?demo=1` : resource.href} key={resource.title}>
+                        <a className="resource" href={catalogModeHref(resource.href)} key={resource.title}>
                             <span className="resource-icon" aria-hidden="true">{resource.icon}<i>↗</i></span>
                             <span className="resource-label">{resource.label}</span>
                             <h3>{resource.title}</h3>
@@ -217,13 +217,13 @@ export default function Page() {
         </main>
         <footer id="about">
             <div className="container footer-content">
-                <a className="logo" href={`index.html${isDemo ? '?demo=1' : ''}`}><span className="logo-icon">↗</span><span>The Hub<small>by Women in Tech</small></span></a>
+                <a className="logo" href={catalogModeHref('index.html')}><span className="logo-icon">↗</span><span>The Hub<small>by Women in Tech</small></span></a>
                 <p>Build. Connect. Grow.</p>
                 <nav aria-label="Footer navigation">
-                    <a href={`career-resources.html${isDemo ? '?demo=1' : ''}`}>Career Resources</a>
-                    <a href={`internships.html${isDemo ? '?demo=1' : ''}`}>Internships</a>
-                    <a href={`events.html${isDemo ? '?demo=1' : ''}`}>Events</a>
-                    <a href={`projects.html${isDemo ? '?demo=1' : ''}`}>Projects</a>
+                    <a href={catalogModeHref('career-resources.html')}>Career Resources</a>
+                    <a href={catalogModeHref('internships.html')}>Internships</a>
+                    <a href={catalogModeHref('events.html')}>Events</a>
+                    <a href={catalogModeHref('projects.html')}>Projects</a>
                 </nav>
             </div>
         </footer>
